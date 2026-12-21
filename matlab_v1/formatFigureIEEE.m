@@ -1,4 +1,3 @@
-% filepath: /Users/rezapordal/Desktop/Phavex/Robust_Safety_Filter/utils/formatFigureIEEE.m
 function formatFigureIEEE(fig)
     if nargin < 1
         fig = gcf;

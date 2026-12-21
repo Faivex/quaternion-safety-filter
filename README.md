@@ -1,108 +1,88 @@
 # Quaternion Safety Filter
 
-MATLAB implementation of the robust safety filter for nonlinear quaternion attitude dynamics presented in:
+Code for the paper
 
-> **Robust Safety Filter Synthesis for Quaternion Attitude Dynamics via LMI-Based Ellipsoidal Invariant Sets**  
-> Reza Pordal, Alireza Sharifi, Ali Baniasad  
+> **Robust Safety Filter Synthesis for Quaternion Attitude Dynamics via LMI-Based Ellipsoidal Invariant Sets**
+> Reza Pordal, Alireza Sharifi, Ali BaniAsad
 > Department of Aerospace Engineering, Sharif University of Technology
 
-## Overview
+An ellipsoidal robust controlled invariant (RCI) set and a linear backup control law are synthesized jointly by LMIs for quaternion attitude dynamics with bounded disturbance torques and per-axis torque limits. The quaternion kinematic term and the gyroscopic term are both certified through closed-form sector bounds and the S-procedure, so no torque is added after the filter. Two safety filters are built on the certificate, a continuous blending law and a minimally invasive QP.
 
-This repository provides the code to reproduce all simulation results in the paper. The framework synthesizes a maximal ellipsoidal robust controlled invariant (RCI) set and an associated state-feedback backup controller for quaternion attitude dynamics by solving a single convex semidefinite program (SDP). Exact closed-form sector bounds on the quaternion kinematic nonlinearity are derived analytically and embedded into the LMI via the S-procedure, providing formal safety guarantees for the full nonlinear system without linearization.
+This repository contains the revised version of the study (December 2026). The MATLAB code of the first version is kept in `matlab_v1/`.
 
-## Requirements
+## Repository structure
 
-- MATLAB R2020b or later
-- [CVX](http://cvxr.com/cvx/) (convex optimization toolbox)
-- [MOSEK](https://www.mosek.com/) solver (recommended; free academic license available)
+| Folder | Content |
+|---|---|
+| `python/` | Synthesis, simulation study, figures and tables of the paper |
+| `gazebo/` | Gazebo Harmonic validation (Crazyflie model, control plugin, Docker image, run scripts) |
+| `matlab/` | CVX/MOSEK version of the revised synthesis, for cross-checking the Python design |
+| `matlab_v1/` | MATLAB code of the first version of the paper (superseded) |
 
-## File Structure
+## Python study
 
-| File | Description |
-|------|-------------|
-| `quadrotor_example_01.m` | **Scenario I**: set-point tracking, small goal at (2, 1) m — nominal operation |
-| `quadrotor_example_02.m` | **Scenario II**: set-point tracking, distant goal at (25, 15) m — large initial errors triggering filter |
-| `quadrotor_example_03.m` | **Scenario III**: circular trajectory (radius 5 m, 1 rad/s) — persistent attitude excitation |
-| `loadSystemParameters.m` | Crazyflie 2.0 quadrotor parameters (mass, inertia) |
-| `plotSafetyResults.m` | 2×3 paper figure: position, Euler angles, torques, quaternion norm, Lyapunov function, sector bound ratio |
-| `formatFigureIEEE.m` | Figure formatting utility for IEEE-style plots |
-| `safety_filter_cbf.m` | **Baseline**: Higher-Order CBF (HOCBF) safety filter (slack-relaxed QP, non-robust) for comparison |
-| `conservatism_analysis.m` | **Comparison**: Solves proposed LMI (Theorem 3) vs. linearization-based LMI (Remark 8) over a 2D design-space grid |
-| `plot_conservatism_sweep.m` | Generates two-panel figure from precomputed `conservatism_sweep_data.mat` (no SDP solve required) |
+Requirements: Python 3.10 or later with `numpy` and `matplotlib` (`pip install -r requirements.txt`). The figures are typeset with LaTeX through the matplotlib `pgf` backend, so `plots.py` needs a TeX installation with `pdflatex`. The synthesis uses a small dense MAXDET solver (`maxdet.py`, barrier method), so no commercial solver is needed.
 
-## Running the Simulations
+Run everything from the `python/` folder.
 
-Open MATLAB, navigate to this folder, and run any of the scenario scripts:
+| Step | Command | Produces | Paper |
+|---|---|---|---|
+| 1 | `python design.py` | `design_gyro.npz`, `design_gyro.json`, `design_summary.json` | Certified design, Section VI-B |
+| 2 | `python lam_sweep.py` | `results/lam_sweep.json` | 41-point sweep of the scalar search, Section VI-B |
+| 3 | `python exp_main.py` | `results/main.json`, `results/main_logs.pkl`, `results/extra_logs.pkl` | Figs. 2–4, Tables II–III, force gust (VI-E) |
+| 4 | `python exp_hocbf_sweep.py` | `results/hocbf_sweep.json` | HOCBF tuning grid, Fig. 7 |
+| 5 | `python exp_ic.py` | `results/ic_outside.json` | Initial states outside the ellipsoid, Fig. 5 |
+| 6 | `python exp_sens.py` | `results/sensitivity.json` | Sensitivity study, Fig. 6 and Table IV |
+| 7 | `python exp_conservatism.py` | `results/conservatism.json` | Conservatism analysis, Fig. 8 |
+| 8 | `python make_tables.py` | `paper/*.tex` | Tables and matrices |
+| 9 | `python plots.py` | `figs/*.pdf` | Figures |
 
-```matlab
-% Scenario I — small setpoint
-quadrotor_example_01
+The JSON summaries used in the paper are included in `python/results/`, so steps 8 and 9 can be run for the tables and the summary figures without repeating the studies. The scenario figures need the trajectory logs, which are not stored in the repository; run step 3 first.
 
-% Scenario II — large setpoint (demonstrates filter intervention)
-quadrotor_example_02
+Steps 1, 4, 6 and 7 solve many synthesis problems and take from tens of minutes to several hours on a laptop. The experiment scripts write partial results as they go and resume from them.
 
-% Scenario III — circular trajectory
-quadrotor_example_03
+## Gazebo validation
+
+Requirements: Docker. The image is based on `ros:jazzy-ros-base` with Gazebo Harmonic. The controllers and the filters run inside the physics loop as a Gazebo Python system plugin (`models/crazyflie/cf_control_plugin.py`) at 500 Hz with zero-order hold.
+
+```bash
+cd gazebo
+./build.sh              # builds the image cf_qsf:latest
+./run_matrix.sh         # 2 scenarios x 4 controllers x 5 seeds, plus the gust run  -> results/
+./run_sweep.sh          # HOCBF gain sweep on Scenario II, seed 0                  -> results_sweep/
+./run_hocbf_best.sh     # tuned HOCBF (kappa0=10, kappa1=1) on all seeds            -> results_hocbf_best/
+python verify.py        # ground-truth checks of every run                          -> verify_summary.json
+python fig_gazebo_validation.py   #                                                 -> figs/gazebo_validation.pdf
 ```
 
-Each scenario script:
-1. Constructs the linearized quaternion attitude dynamics for the Crazyflie 2.0
-2. Computes the exact sector bound `gamma` from the admissible rotation angle
-3. Solves the LMI optimization (via CVX + MOSEK) to find the RCI set and backup controller
-4. Runs the nonlinear closed-loop simulation under bounded disturbances (proposed + HOCBF baseline)
-5. Plots the results
+`./run_one.sh <scenario> <config> <seed>` runs a single case, with `config` one of `nominal`, `blend`, `qp`, `hocbf`. The robust HOCBF gains are set by the environment variables `CF_K0`, `CF_K1`, `CF_KW` and `CF_P`; the defaults are the tuned values of the paper with slack penalty `p = 1e4`. The run logs are large (about 5 MB each) and are not stored in the repository; `verify_summary.json` holds the summary of the runs reported in the paper.
 
-To reproduce the conservatism analysis (2D design-space sweep):
+## MATLAB cross-check
 
-```matlab
-conservatism_analysis        % solves LMIs over grid; saves results/conservatism/
-plot_conservatism_sweep      % generates the two-panel figure from saved data
-```
+`matlab/synthesis_cvx.m` solves the revised synthesis with CVX and MOSEK, using the same scalar search as the Python code, for comparison with `python/design_gyro.json`.
 
-## Output Files
-
-Each scenario script saves results under `results/quadrotor_example_0X/`:
-
-| File | Description |
-|------|-------------|
-| `quaternion_safety_results.pdf` | 2×3 paper figure (proposed method) |
-| `quaternion_safety_results_three.pdf` | Three-way comparison: proposed vs. HOCBF baseline vs. unfiltered |
-
-The conservatism analysis saves results under `results/conservatism/`:
-
-| File | Description |
-|------|-------------|
-| `conservatism_2D.pdf` | Feasibility map + log det Q surface |
-| `conservatism_sweep_2D.csv` | Full 2D grid data (theta\_max, omega\_max, log det Q) |
-| `conservatism_sweep.csv` | Nominal-point comparison table |
-| `conservatism_sweep_data.mat` | Precomputed MATLAB data for `plot_conservatism_sweep` |
-
-## System Parameters
-
-The quadrotor model is a Crazyflie 2.0 nano quadrotor:
+## System parameters
 
 | Parameter | Value |
-|-----------|-------|
+|---|---|
 | Mass | 0.028 kg |
-| Inertia (Ixx, Iyy) | 16.6 × 10⁻⁶ kg·m² |
-| Inertia (Izz) | 29.3 × 10⁻⁶ kg·m² |
-| Max rotation angle | 40° |
-| Max angular rate | 5 rad/s |
-| Max torque per axis | 1 × 10⁻⁴ N·m |
+| Inertia | diag(16.6, 16.6, 29.3) × 10⁻⁶ kg·m² |
+| Rotation-angle bound | 60° |
+| Rate bound | 5 rad/s |
+| Torque limit per axis | 1 × 10⁻⁴ N·m |
 | Disturbance bound | 1 × 10⁻⁵ N·m |
 
 ## Citation
 
-If you use this code, please cite:
-
 ```bibtex
-@inproceedings{pordal2026quaternion,
-  title     = {Robust Safety Filter Synthesis for Quaternion Attitude Dynamics via {LMI}-Based Ellipsoidal Invariant Sets},
-  author    = {Pordal, Reza and Sharifi, Alireza and Baniasad, Ali},
-  year      = {2026}
+@misc{pordal2026quaternion,
+  title  = {Robust Safety Filter Synthesis for Quaternion Attitude Dynamics via {LMI}-Based Ellipsoidal Invariant Sets},
+  author = {Pordal, Reza and Sharifi, Alireza and BaniAsad, Ali},
+  year   = {2026},
+  note   = {Preprint}
 }
 ```
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License, see [LICENSE](LICENSE).

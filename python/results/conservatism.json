@@ -1,0 +1,1190 @@
+[
+{
+"th": 10,
+"om": 1,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -14.922886155085445,
+"coverage": 0.25572286916246084,
+"lam": 0.3050225048114711
+},
+{
+"th": 10,
+"om": 1,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 10,
+"om": 1,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -14.990577432400094,
+"coverage": 0.24721259553968564,
+"lam": 0.31622776601683794
+},
+{
+"th": 10,
+"om": 2,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -14.69631046510692,
+"coverage": 0.03579973958014886,
+"lam": 0.41112007070908274
+},
+{
+"th": 10,
+"om": 1,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -14.83491413640406,
+"coverage": 0.2672221473760413,
+"lam": 0.29936516582551576
+},
+{
+"th": 10,
+"om": 2,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 10,
+"om": 2,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -14.339911444391896,
+"coverage": 0.042782970138223034,
+"lam": 0.38695231067342206
+},
+{
+"th": 10,
+"om": 2,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -14.08643785252849,
+"coverage": 0.048563728512952015,
+"lam": 0.3727315942345896
+},
+{
+"th": 10,
+"om": 4,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -15.074773593201291,
+"coverage": 0.003703459983470756,
+"lam": 0.43993198107636644
+},
+{
+"th": 10,
+"om": 4,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 10,
+"om": 4,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -14.339911444391896,
+"coverage": 0.005347871267277879,
+"lam": 0.38695231067342206
+},
+{
+"th": 10,
+"om": 4,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -14.08643785252849,
+"coverage": 0.006070466064119002,
+"lam": 0.3727315942345896
+},
+{
+"th": 10,
+"om": 6,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -15.47745233596555,
+"coverage": 0.000897208338602198,
+"lam": 0.47624166525752
+},
+{
+"th": 10,
+"om": 6,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 10,
+"om": 6,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -14.339911444391893,
+"coverage": 0.0015845544495638193,
+"lam": 0.38695231067342206
+},
+{
+"th": 10,
+"om": 6,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -14.086437852527064,
+"coverage": 0.0017986566115920986,
+"lam": 0.3727315942345896
+},
+{
+"th": 10,
+"om": 8,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -15.906079278251655,
+"coverage": 0.00030549347138846434,
+"lam": 0.5155481608141717
+},
+{
+"th": 10,
+"om": 8,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 10,
+"om": 8,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -14.339911444391895,
+"coverage": 0.0006684839084097356,
+"lam": 0.38695231067342206
+},
+{
+"th": 10,
+"om": 8,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -14.086437852528489,
+"coverage": 0.000758808258014876,
+"lam": 0.3727315942345896
+},
+{
+"th": 10,
+"om": 10,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -16.366416518551052,
+"coverage": 0.00012425415860075793,
+"lam": 0.5516785481576464
+},
+{
+"th": 10,
+"om": 10,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 10,
+"om": 10,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -14.339911444391895,
+"coverage": 0.0003422637611057846,
+"lam": 0.38695231067342206
+},
+{
+"th": 10,
+"om": 10,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -14.086437852527018,
+"coverage": 0.0003885098281039023,
+"lam": 0.3727315942345896
+},
+{
+"th": 20,
+"om": 1,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -10.510224373851033,
+"coverage": 0.29365962136803553,
+"lam": 0.10248094420790378
+},
+{
+"th": 20,
+"om": 1,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 20,
+"om": 1,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -10.507924587518897,
+"coverage": 0.2939974927805816,
+"lam": 0.08020693798939899
+},
+{
+"th": 20,
+"om": 2,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -8.859507686870822,
+"coverage": 0.08379205115102488,
+"lam": 0.3121633269137127
+},
+{
+"th": 20,
+"om": 2,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -8.369714224392999,
+"coverage": 0.10704345561186107,
+"lam": 0.2850460506170511
+},
+{
+"th": 20,
+"om": 1,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -10.504451989131674,
+"coverage": 0.2945084038090686,
+"lam": 0.034554702888276445
+},
+{
+"th": 20,
+"om": 2,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 20,
+"om": 4,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -9.391318716511268,
+"coverage": 0.008028446855372849,
+"lam": 0.3443137394807901
+},
+{
+"th": 20,
+"om": 2,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -7.882424050201272,
+"coverage": 0.13657582656017941,
+"lam": 0.26331352944128694
+},
+{
+"th": 20,
+"om": 4,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 20,
+"om": 4,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -8.369714224392999,
+"coverage": 0.013380431951482634,
+"lam": 0.2850460506170511
+},
+{
+"th": 20,
+"om": 4,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -7.882424050201272,
+"coverage": 0.017071978320022427,
+"lam": 0.26331352944128694
+},
+{
+"th": 20,
+"om": 6,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -9.973471353182719,
+"coverage": 0.0017780538950857851,
+"lam": 0.37540653363621945
+},
+{
+"th": 20,
+"om": 6,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 20,
+"om": 6,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -8.369714224392999,
+"coverage": 0.003964572430068929,
+"lam": 0.2850460506170511
+},
+{
+"th": 20,
+"om": 8,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -10.653975569955296,
+"coverage": 0.0005337760676664156,
+"lam": 0.39885318266888664
+},
+{
+"th": 20,
+"om": 6,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -7.88242405020139,
+"coverage": 0.005058363946673013,
+"lam": 0.26331352944128694
+},
+{
+"th": 20,
+"om": 8,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 20,
+"om": 8,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -7.882424050201436,
+"coverage": 0.002133997290002628,
+"lam": 0.26331352944128694
+},
+{
+"th": 20,
+"om": 8,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -8.369714224392999,
+"coverage": 0.0016725539939353292,
+"lam": 0.2850460506170511
+},
+{
+"th": 20,
+"om": 10,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -11.43964424279434,
+"coverage": 0.00018451142980187063,
+"lam": 0.39885318266888664
+},
+{
+"th": 20,
+"om": 10,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 20,
+"om": 10,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -8.369714224392999,
+"coverage": 0.0008563476448948886,
+"lam": 0.2850460506170511
+},
+{
+"th": 20,
+"om": 10,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -7.882424050200894,
+"coverage": 0.0010926066124816417,
+"lam": 0.26331352944128694
+},
+{
+"th": 30,
+"om": 1,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -8.114480887841843,
+"coverage": 0.2938294490810436,
+"lam": 0.05950797071665399
+},
+{
+"th": 30,
+"om": 1,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 30,
+"om": 1,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -8.113236422338261,
+"coverage": 0.29401233628100465,
+"lam": 0.0513708121601578
+},
+{
+"th": 30,
+"om": 2,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -5.576344574495246,
+"coverage": 0.13066360357761328,
+"lam": 0.26828957230028116
+},
+{
+"th": 30,
+"om": 1,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -8.111767075847814,
+"coverage": 0.29422841864348215,
+"lam": 0.1
+},
+{
+"th": 30,
+"om": 2,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 30,
+"om": 2,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -4.99446541738159,
+"coverage": 0.1747865801009438,
+"lam": 0.2415047631154693
+},
+{
+"th": 30,
+"om": 4,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -6.219205584544915,
+"coverage": 0.0118432023559106,
+"lam": 0.29936516582551576
+},
+{
+"th": 30,
+"om": 2,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -4.483171055699899,
+"coverage": 0.22570139582648965,
+"lam": 0.1791797409509299
+},
+{
+"th": 30,
+"om": 4,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 30,
+"om": 4,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -4.9944654173815906,
+"coverage": 0.021848322512617965,
+"lam": 0.2415047631154693
+},
+{
+"th": 30,
+"om": 4,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -4.290546372194669,
+"coverage": 0.031065058551190676,
+"lam": 0.21643536724140616
+},
+{
+"th": 30,
+"om": 6,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -7.001621157695122,
+"coverage": 0.00237299044580304,
+"lam": 0.3085722603953614
+},
+{
+"th": 30,
+"om": 6,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 30,
+"om": 6,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -4.9944654173815906,
+"coverage": 0.006473577040775693,
+"lam": 0.2415047631154693
+},
+{
+"th": 30,
+"om": 6,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -4.290546372194669,
+"coverage": 0.009204461792945385,
+"lam": 0.21643536724140616
+},
+{
+"th": 30,
+"om": 8,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -7.980116028082603,
+"coverage": 0.0006137652816811869,
+"lam": 0.29936516582551576
+},
+{
+"th": 30,
+"om": 8,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 30,
+"om": 8,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -4.9944654173815906,
+"coverage": 0.0027310403140772457,
+"lam": 0.2415047631154693
+},
+{
+"th": 30,
+"om": 10,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -9.167056121014026,
+"coverage": 0.00017359272197842008,
+"lam": 0.246068668564854
+},
+{
+"th": 30,
+"om": 8,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -4.290546372194669,
+"coverage": 0.0038831323188988345,
+"lam": 0.21643536724140616
+},
+{
+"th": 30,
+"om": 10,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 30,
+"om": 10,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -4.99446541738159,
+"coverage": 0.0013982926408075504,
+"lam": 0.2415047631154693
+},
+{
+"th": 30,
+"om": 10,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -4.290546372194669,
+"coverage": 0.001988163747276203,
+"lam": 0.21643536724140616
+},
+{
+"th": 40,
+"om": 1,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -6.4427030851273575,
+"coverage": 0.2937317521707401,
+"lam": 0.0460382662931457
+},
+{
+"th": 40,
+"om": 1,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 40,
+"om": 1,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -6.444465711806738,
+"coverage": 0.2934729964984225,
+"lam": 0.052950741890405786
+},
+{
+"th": 40,
+"om": 1,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -6.437660795943165,
+"coverage": 0.2944732266787305,
+"lam": 0.03144035930886797
+},
+{
+"th": 40,
+"om": 2,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -3.338615508872639,
+"coverage": 0.1733424624855879,
+"lam": 0.24323794220876685
+},
+{
+"th": 40,
+"om": 2,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 40,
+"om": 2,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -2.838895775111593,
+"coverage": 0.22254493952094534,
+"lam": 0.181264978190568
+},
+{
+"th": 40,
+"om": 4,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -4.1048512865601845,
+"coverage": 0.014771649349270968,
+"lam": 0.25842977866178823
+},
+{
+"th": 40,
+"om": 4,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -2.68725357069089,
+"coverage": 0.030009338516825693,
+"lam": 0.21643536724140616
+},
+{
+"th": 40,
+"om": 2,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -2.4920897836499507,
+"coverage": 0.26468277999469697,
+"lam": 0.15060083788852432
+},
+{
+"th": 40,
+"om": 4,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 40,
+"om": 6,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -5.1524990136528155,
+"coverage": 0.002592157579784647,
+"lam": 0.246068668564854
+},
+{
+"th": 40,
+"om": 4,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -1.7818812970713696,
+"coverage": 0.04719060159087491,
+"lam": 0.18818072639922903
+},
+{
+"th": 40,
+"om": 6,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 40,
+"om": 6,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -2.6872535706915706,
+"coverage": 0.008891655856834218,
+"lam": 0.21643536724140616
+},
+{
+"th": 40,
+"om": 6,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -1.7818812970709934,
+"coverage": 0.013982400471372973,
+"lam": 0.18818072639922903
+},
+{
+"th": 40,
+"om": 8,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -6.555453672431521,
+"coverage": 0.0005422473721774997,
+"lam": 0.1946630699320693
+},
+{
+"th": 40,
+"om": 8,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 40,
+"om": 8,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -2.687253570691038,
+"coverage": 0.003751167314602934,
+"lam": 0.21643536724140616
+},
+{
+"th": 40,
+"om": 8,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -1.78188129707137,
+"coverage": 0.005898825198859362,
+"lam": 0.18818072639922903
+},
+{
+"th": 40,
+"om": 10,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -9.583329443416824,
+"coverage": 6.109034072752921e-05,
+"lam": 0.15943578819479418
+},
+{
+"th": 40,
+"om": 10,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 40,
+"om": 10,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -2.6872535706905225,
+"coverage": 0.0019205976650771975,
+"lam": 0.21643536724140616
+},
+{
+"th": 50,
+"om": 1,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -5.178757551573218,
+"coverage": 0.2929027552646914,
+"lam": 0.049838023940366634
+},
+{
+"th": 40,
+"om": 10,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -1.7818812970713704,
+"coverage": 0.0030201985018159924,
+"lam": 0.18818072639922903
+},
+{
+"th": 50,
+"om": 1,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 50,
+"om": 1,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -5.176109335901967,
+"coverage": 0.2932908469789514,
+"lam": 0.0460382662931457
+},
+{
+"th": 50,
+"om": 1,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -5.168251647256183,
+"coverage": 0.294445407617434,
+"lam": 0.03162277660168379
+},
+{
+"th": 50,
+"om": 2,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -1.7253220552690431,
+"coverage": 0.20584364322167314,
+"lam": 0.1903707142649738
+},
+{
+"th": 50,
+"om": 2,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 50,
+"om": 2,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -1.4214614834414614,
+"coverage": 0.23961827900933785,
+"lam": 0.14073772715975738
+},
+{
+"th": 50,
+"om": 4,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -2.6314722566978954,
+"coverage": 0.016356088685896133,
+"lam": 0.21643536724140616
+},
+{
+"th": 50,
+"om": 4,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -0.9707616862511558,
+"coverage": 0.0375230537193689,
+"lam": 0.20136871357901698
+},
+{
+"th": 50,
+"om": 2,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -1.0531573123423252,
+"coverage": 0.28806877063827585,
+"lam": 0.11223026040861121
+},
+{
+"th": 50,
+"om": 4,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 50,
+"om": 6,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -4.047109565037867,
+"coverage": 0.002387832966882275,
+"lam": 0.1798215407115102
+},
+{
+"th": 50,
+"om": 4,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": 0.12251635355293611,
+"coverage": 0.06481872514079735,
+"lam": 0.1680447153477103
+},
+{
+"th": 50,
+"om": 6,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 50,
+"om": 6,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -0.9707616862511556,
+"coverage": 0.011117941842775972,
+"lam": 0.20136871357901698
+},
+{
+"th": 50,
+"om": 6,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": 0.12251635355365675,
+"coverage": 0.019205548189872808,
+"lam": 0.1680447153477103
+},
+{
+"th": 50,
+"om": 8,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -7.312416644103482,
+"coverage": 0.00019684995096889957,
+"lam": 0.1340060163282019
+},
+{
+"th": 50,
+"om": 8,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 50,
+"om": 8,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -0.9707616862514217,
+"coverage": 0.004690381714920489,
+"lam": 0.20136871357901698
+},
+{
+"th": 50,
+"om": 8,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": 0.12251635355437296,
+"coverage": 0.008102340642605491,
+"lam": 0.1680447153477103
+},
+{
+"th": 50,
+"om": 10,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -11.328992596504689,
+"coverage": 1.3527479541474144e-05,
+"lam": 0.1674449481693722
+},
+{
+"th": 50,
+"om": 10,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 50,
+"om": 10,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -0.970761686250882,
+"coverage": 0.0024014754380399382,
+"lam": 0.20136871357901698
+},
+{
+"th": 50,
+"om": 10,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": 0.12251635355328505,
+"coverage": 0.004148398409011754,
+"lam": 0.1680447153477103
+},
+{
+"th": 60,
+"om": 1,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -4.175713053850715,
+"coverage": 0.2920562922757112,
+"lam": 0.047794750423863726
+},
+{
+"th": 60,
+"om": 1,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 60,
+"om": 1,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -4.171710831264902,
+"coverage": 0.29264131457248665,
+"lam": 0.0469082876198682
+},
+{
+"th": 60,
+"om": 1,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -4.159597304043351,
+"coverage": 0.29441915237434696,
+"lam": 0.03085722603953615
+},
+{
+"th": 60,
+"om": 2,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -0.6457458193492384,
+"coverage": 0.21325500176351878,
+"lam": 0.13812742458176322
+},
+{
+"th": 60,
+"om": 2,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": -0.3304213035157142,
+"coverage": 0.2496727096950069,
+"lam": 0.12467749362681951
+},
+{
+"th": 60,
+"om": 2,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 60,
+"om": 4,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -1.6372150981220566,
+"coverage": 0.016237322654381964,
+"lam": 0.17445607484330508
+},
+{
+"th": 60,
+"om": 4,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": 0.3667654807599856,
+"coverage": 0.04422555322965103,
+"lam": 0.1903707142649738
+},
+{
+"th": 60,
+"om": 2,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": -0.008197636060286673,
+"coverage": 0.29331958038966666,
+"lam": 0.07409178931596724
+},
+{
+"th": 60,
+"om": 4,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 60,
+"om": 4,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": 1.6357671370554165,
+"coverage": 0.08341295037183422,
+"lam": 0.15523262646991787
+},
+{
+"th": 60,
+"om": 6,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -4.200902905410851,
+"coverage": 0.0013351895035329283,
+"lam": 0.1068621073563501
+},
+{
+"th": 60,
+"om": 6,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 60,
+"om": 6,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": 0.3667654807600872,
+"coverage": 0.013103867623600971,
+"lam": 0.1903707142649738
+},
+{
+"th": 60,
+"om": 6,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": 1.6357671370554165,
+"coverage": 0.02471494825832125,
+"lam": 0.15523262646991787
+},
+{
+"th": 60,
+"om": 8,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -9.379261319903588,
+"coverage": 4.2292217529474625e-05,
+"lam": 0.1417477432074942
+},
+{
+"th": 60,
+"om": 8,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 60,
+"om": 8,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": 0.36676548076106574,
+"coverage": 0.005528194153709365,
+"lam": 0.1903707142649738
+},
+{
+"th": 60,
+"om": 10,
+"kind": "proposed",
+"feasible": true,
+"logdetQ": -13.395860710474253,
+"coverage": 2.9062765829773994e-06,
+"lam": 0.17711849187706422
+},
+{
+"th": 60,
+"om": 8,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": 1.6357671370554165,
+"coverage": 0.010426618796479277,
+"lam": 0.15523262646991787
+},
+{
+"th": 60,
+"om": 10,
+"kind": "linear",
+"feasible": false
+},
+{
+"th": 60,
+"om": 10,
+"kind": "nogyro",
+"feasible": true,
+"logdetQ": 0.3667654807599863,
+"coverage": 0.002830435406697667,
+"lam": 0.1903707142649738
+},
+{
+"th": 60,
+"om": 10,
+"kind": "ideal",
+"feasible": true,
+"logdetQ": 1.6357671370554165,
+"coverage": 0.00533842882379739,
+"lam": 0.15523262646991787
+}
+]

@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="cf_world">
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics">
+      <engine><filename>gz-physics-dartsim-plugin</filename></engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <!-- SceneBroadcaster only needed for GUI; skip in headless to reduce overhead -->
+
+    <!-- Python system loader: runs cf_control_plugin.py inside the physics loop -->
+    <plugin filename="gz-sim-python-system-loader-system"
+            name="gz::sim::systems::PythonSystemLoader">
+      <module_name>cf_control_plugin</module_name>
+    </plugin>
+
+    <!-- physics: 1 ms step, unlimited speed (control runs in-process) -->
+    <physics name="1ms" type="dart">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>0</real_time_factor>
+      <real_time_update_rate>0</real_time_update_rate>
+    </physics>
+
+    <gravity>0 0 -9.81</gravity>
+    <magnetic_field>5.5645e-6 2.2976e-5 -4.2819e-5</magnetic_field>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="surface">
+          <geometry><plane><normal>0 0 1</normal><size>500 500</size></plane></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://crazyflie</uri>
+      <name>crazyflie</name>
+      <pose>0 0 1.0 0 0 0</pose>
+    </include>
+
+    <!-- wind plugin: gust force on demand (Scenario III) -->
+    <plugin filename="gz-sim-wind-effects-system"
+            name="gz::sim::systems::WindEffects">
+      <force_approximation_scaling_factor>0.0</force_approximation_scaling_factor>
+    </plugin>
+
+  </world>
+</sdf>

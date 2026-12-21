@@ -1,0 +1,224 @@
+<?xml version="1.0" ?>
+<!--
+Crazyflie 2.0 — Gazebo Harmonic SDF
+
+Motor parameters (stated for RESULTS.md):
+  kT  = 5.19e-8  N·s²/rad²   (thrust coeff)
+  kD/kT = 0.016               (drag/thrust ratio)
+  omega_max = 1700 rad/s      (≈16228 RPM)
+  F_max per rotor = kT * omega_max² ≈ 0.150 N
+  motor time constant τ = 10 ms
+
+Hover thrust per rotor: F_hover = 0.028*9.81/4 = 0.0687 N
+  → omega_hover = sqrt(F_hover/kT) = sqrt(0.0687/5.19e-8) ≈ 1150 rad/s
+
+Mixer authority at hover (usable differential ≈ F_hover = 0.0687 N):
+  roll/pitch: arm * dF = 0.046 * 0.0687 * 2 ≈ 6.3e-3 N·m  (×63 over tau_max=1e-4)
+  yaw: (kD/kT) * kT * 2*omega_hover * domega, full differential:
+       kT*(kD/kT)*2*F_hover/kT ≈ 0.016*2*0.0687 ≈ 2.2e-3 N·m  (×22 over tau_max)
+Both margins >> ×2 — synthesis unchanged.
+-->
+<sdf version="1.9">
+  <model name="crazyflie">
+    <pose>0 0 0.03 0 0 0</pose>
+
+    <!-- ═══════════════ body ═══════════════ -->
+    <link name="base_link">
+      <inertial>
+        <mass>0.028</mass>
+        <inertia>
+          <ixx>1.66e-5</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1.66e-5</iyy><iyz>0</iyz>
+          <izz>2.93e-5</izz>
+        </inertia>
+      </inertial>
+      <!-- simple box geometry — meshes not needed -->
+      <visual name="body_vis">
+        <geometry><box><size>0.092 0.092 0.029</size></box></geometry>
+        <material><ambient>0.1 0.1 0.8 1</ambient></material>
+      </visual>
+      <collision name="body_col">
+        <geometry><box><size>0.092 0.092 0.029</size></box></geometry>
+      </collision>
+
+      <!-- IMU with noise (σ_gyro ≈ 0.005 rad/s, σ_acc ≈ 0.05 m/s²) -->
+      <sensor name="imu" type="imu">
+        <always_on>true</always_on>
+        <update_rate>500</update_rate>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.005</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.005</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.005</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.05</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.05</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.05</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+        <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+      </sensor>
+    </link>
+
+    <!-- ═══════════════ rotors ═══════════════
+         X-config, arm = 46 mm at 45°:
+           rotor 0 (FR, +x+y): CW  → yaw-
+           rotor 1 (RL, -x+y): CCW → yaw+
+           rotor 2 (RR, -x-y): CW  → yaw-   (front = +x)
+           rotor 3 (FL, +x-y): CCW → yaw+
+
+         In Gazebo's right-hand convention (z up), CCW rotors produce
+         positive reaction torque about z.  MulticopterMotorModel uses
+         motorDirection = +1 (CCW) or -1 (CW).
+    ═══════════════════════════════════════════ -->
+
+    <!-- rotor 0: front-right, CW -->
+    <link name="rotor_0">
+      <pose>0.03253 0.03253 0.03 0 0 0</pose>
+      <inertial><mass>7e-5</mass>
+        <inertia><ixx>5e-9</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>5e-9</iyy><iyz>0</iyz><izz>9e-9</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.023</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.9 0.1 0.1 1</ambient></material></visual>
+    </link>
+    <joint name="rotor_0_joint" type="revolute">
+      <parent>base_link</parent><child>rotor_0</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- rotor 1: rear-left, CCW -->
+    <link name="rotor_1">
+      <pose>-0.03253 0.03253 0.03 0 0 0</pose>
+      <inertial><mass>7e-5</mass>
+        <inertia><ixx>5e-9</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>5e-9</iyy><iyz>0</iyz><izz>9e-9</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.023</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.1 0.9 0.1 1</ambient></material></visual>
+    </link>
+    <joint name="rotor_1_joint" type="revolute">
+      <parent>base_link</parent><child>rotor_1</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- rotor 2: rear-right, CW -->
+    <link name="rotor_2">
+      <pose>-0.03253 -0.03253 0.03 0 0 0</pose>
+      <inertial><mass>7e-5</mass>
+        <inertia><ixx>5e-9</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>5e-9</iyy><iyz>0</iyz><izz>9e-9</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.023</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.9 0.5 0.1 1</ambient></material></visual>
+    </link>
+    <joint name="rotor_2_joint" type="revolute">
+      <parent>base_link</parent><child>rotor_2</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- rotor 3: front-left, CCW -->
+    <link name="rotor_3">
+      <pose>0.03253 -0.03253 0.03 0 0 0</pose>
+      <inertial><mass>7e-5</mass>
+        <inertia><ixx>5e-9</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>5e-9</iyy><iyz>0</iyz><izz>9e-9</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.023</radius><length>0.002</length></cylinder></geometry>
+        <material><ambient>0.5 0.1 0.9 1</ambient></material></visual>
+    </link>
+    <joint name="rotor_3_joint" type="revolute">
+      <parent>base_link</parent><child>rotor_3</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- ═══════════════ motor plugins ═══════════════
+         motorDirection: +1 = CCW (positive z-torque), -1 = CW
+         rotorVelocitySlowdownSim: multiplier used only for rendering; 1 here.
+    ═══════════════════════════════════════════════ -->
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+            name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>crazyflie</robotNamespace>
+      <jointName>rotor_0_joint</jointName>
+      <linkName>rotor_0</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.010</timeConstantUp>
+      <timeConstantDown>0.010</timeConstantDown>
+      <maxRotVelocity>1700</maxRotVelocity>
+      <motorConstant>5.19e-8</motorConstant>
+      <momentConstant>8.3e-10</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>0</motorNumber>
+      <rotorDragCoefficient>1.0e-6</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.0e-6</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>1</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+            name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>crazyflie</robotNamespace>
+      <jointName>rotor_1_joint</jointName>
+      <linkName>rotor_1</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.010</timeConstantUp>
+      <timeConstantDown>0.010</timeConstantDown>
+      <maxRotVelocity>1700</maxRotVelocity>
+      <motorConstant>5.19e-8</motorConstant>
+      <momentConstant>8.3e-10</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>1</motorNumber>
+      <rotorDragCoefficient>1.0e-6</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.0e-6</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>1</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+            name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>crazyflie</robotNamespace>
+      <jointName>rotor_2_joint</jointName>
+      <linkName>rotor_2</linkName>
+      <turningDirection>cw</turningDirection>
+      <timeConstantUp>0.010</timeConstantUp>
+      <timeConstantDown>0.010</timeConstantDown>
+      <maxRotVelocity>1700</maxRotVelocity>
+      <motorConstant>5.19e-8</motorConstant>
+      <momentConstant>8.3e-10</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>2</motorNumber>
+      <rotorDragCoefficient>1.0e-6</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.0e-6</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>1</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+
+    <plugin filename="gz-sim-multicopter-motor-model-system"
+            name="gz::sim::systems::MulticopterMotorModel">
+      <robotNamespace>crazyflie</robotNamespace>
+      <jointName>rotor_3_joint</jointName>
+      <linkName>rotor_3</linkName>
+      <turningDirection>ccw</turningDirection>
+      <timeConstantUp>0.010</timeConstantUp>
+      <timeConstantDown>0.010</timeConstantDown>
+      <maxRotVelocity>1700</maxRotVelocity>
+      <motorConstant>5.19e-8</motorConstant>
+      <momentConstant>8.3e-10</momentConstant>
+      <commandSubTopic>command/motor_speed</commandSubTopic>
+      <motorNumber>3</motorNumber>
+      <rotorDragCoefficient>1.0e-6</rotorDragCoefficient>
+      <rollingMomentCoefficient>1.0e-6</rollingMomentCoefficient>
+      <rotorVelocitySlowdownSim>1</rotorVelocitySlowdownSim>
+      <motorType>velocity</motorType>
+    </plugin>
+
+    <!-- odometry / ground-truth pose+twist -->
+    <plugin filename="gz-sim-odometry-publisher-system"
+            name="gz::sim::systems::OdometryPublisher">
+      <odom_topic>/crazyflie/odom</odom_topic>
+      <odom_publish_frequency>500</odom_publish_frequency>
+    </plugin>
+
+  </model>
+</sdf>
